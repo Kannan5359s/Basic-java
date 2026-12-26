@@ -2,8 +2,17 @@ class Solution {
     public boolean isPalindrome(String s) {
         s=s.toLowerCase();
         s=s.replaceAll("[^a-z0-9]","");
-        String r=new StringBuilder(s).reverse().toString();
-        return (r.equals(s)); 
-        
+        int l=0,r=s.length()-1;
+        while(l<=r){
+            if(s.charAt(l) == s.charAt(r)){
+                l++;
+                r--;
+                continue;
+                
+            }
+            else return false;
+        }
+        return true;
+
     }
 }
